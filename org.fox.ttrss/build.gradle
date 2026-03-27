@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
 
+base.archivesName = "org.victor.ttrss"
+
 android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -7,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.fox.ttrss"
+        applicationId = "org.victor.ttrss"
         buildConfigField "long", "TIMESTAMP", System.currentTimeMillis() + "L"
         minSdkVersion 24
         //noinspection ExpiredTargetSdkVersion
@@ -28,6 +30,11 @@ android {
                 storePassword SIGNING_STORE_PASSWORD
                 keyAlias SIGNING_KEY_ALIAS
                 keyPassword SIGNING_KEY_PASSWORD
+            } else {
+                storeFile file("../dev-victor-release.jks")
+                storePassword "victor123"
+                keyAlias "victor"
+                keyPassword "victor123"
             }
         }
     }
