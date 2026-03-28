@@ -51,11 +51,11 @@ public class FeedsFragment extends Fragment implements OnSharedPreferenceChangeL
     protected SharedPreferences m_prefs;
     protected MasterActivity m_activity;
     protected Feed m_rootFeed;
-    private Feed m_selectedFeed;
+    protected Feed m_selectedFeed;
     protected SwipeRefreshLayout m_swipeLayout;
     private boolean m_enableParentBtn = false;
     protected FeedsAdapter m_adapter;
-    private RecyclerView m_list;
+    protected RecyclerView m_list;
     private RecyclerView.LayoutManager m_layoutManager;
     private LinearProgressIndicator m_loadingProgress;
 
@@ -302,13 +302,13 @@ public class FeedsFragment extends Fragment implements OnSharedPreferenceChangeL
         getModel().startLoading(m_rootFeed);
     }
 
-    private class FeedViewHolder extends RecyclerView.ViewHolder {
+    protected class FeedViewHolder extends RecyclerView.ViewHolder {
 
-        private View view;
-        private ImageView icon;
-        private TextView title;
-        private TextView unreadCounter;
-        private MaterialSwitch rowSwitch;
+        protected View view;
+        protected ImageView icon;
+        protected TextView title;
+        protected TextView unreadCounter;
+        protected MaterialSwitch rowSwitch;
 
         public FeedViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -348,6 +348,10 @@ public class FeedsFragment extends Fragment implements OnSharedPreferenceChangeL
 
         protected FeedsAdapter() {
             super(new FeedDiffUtilItemCallback());
+        }
+
+        protected FeedsAdapter(DiffUtil.ItemCallback<Feed> callback) {
+            super(callback);
         }
 
         @NonNull
@@ -478,7 +482,7 @@ public class FeedsFragment extends Fragment implements OnSharedPreferenceChangeL
     /**
      * we always show Labels and Special contents, regardless of the setting
      */
-    private boolean neverOpenHeadlines(Feed feed) {
+    protected boolean neverOpenHeadlines(Feed feed) {
         return feed.id == Feed.CAT_SPECIAL || feed.id == Feed.CAT_LABELS;
     }
 

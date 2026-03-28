@@ -68,6 +68,12 @@
             android:key="expand_special_cat"
             android:title="@string/expand_special_cat" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:dependency="enable_cats"
+            android:key="tree_cats_menu"
+            android:title="@string/tree_cats_menu" />
+
         <ListPreference
             android:defaultValue="0"
             android:entries="@array/open_on_startup_names"

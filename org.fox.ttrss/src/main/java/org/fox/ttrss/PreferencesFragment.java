@@ -9,6 +9,7 @@ import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
+import androidx.preference.SwitchPreferenceCompat;
 
 import com.google.android.material.color.DynamicColors;
 
@@ -33,6 +34,28 @@ public class PreferencesFragment extends PreferenceFragmentCompat {
         });
 
         findPreference("enable_dynamic_colors").setEnabled(DynamicColors.isDynamicColorAvailable());
+
+        SwitchPreferenceCompat treeSwitch       = findPreference("tree_cats_menu");
+        SwitchPreferenceCompat browseCatsSwitch = findPreference("browse_cats_like_feeds");
+
+        if (prefs.getBoolean("tree_cats_menu", false)) {
+            browseCatsSwitch.setEnabled(false);
+            browseCatsSwitch.setSummary(R.string.browse_cats_like_feeds_tree_locked);
+        }
+
+        treeSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
+            boolean treeOn = (Boolean) newValue;
+            if (treeOn) {
+                browseCatsSwitch.setChecked(true);
+                prefs.edit().putBoolean("browse_cats_like_feeds", true).apply();
+                browseCatsSwitch.setEnabled(false);
+                browseCatsSwitch.setSummary(R.string.browse_cats_like_feeds_tree_locked);
+            } else {
+                browseCatsSwitch.setEnabled(true);
+                browseCatsSwitch.setSummary(R.string.browse_cats_like_feeds_summary);
+            }
+            return true;
+        });
 
         findPreference("network_settings").setOnPreferenceClickListener(preference -> {
             getActivity().getSupportFragmentManager()

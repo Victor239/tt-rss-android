@@ -2,6 +2,8 @@ package org.fox.ttrss;
 
 import android.annotation.SuppressLint;
 import android.app.Application;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -18,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public class RootCategoriesModel extends FeedsModel {
@@ -148,6 +151,43 @@ public class RootCategoriesModel extends FeedsModel {
             }
 
             m_isLoading.postValue(false);
+        });
+    }
+
+    public void loadChildCategories(int catId, Consumer<List<Feed>> callback) {
+        m_executor.execute(() -> {
+            final HashMap<String, String> params = new HashMap<>();
+            params.put("op", "getFeeds");
+            params.put("cat_id", String.valueOf(catId));
+            params.put("include_nested", "true");
+            params.put("sid", ((org.fox.ttrss.Application) getApplication()).getSessionId());
+
+            final JsonElement result = ApiCommon.performRequest(getApplication(), params, this);
+
+            List<Feed> subcats = new ArrayList<>();
+            try {
+                JsonArray content = result.getAsJsonArray();
+                if (content != null) {
+                    Type listType = new TypeToken<List<Feed>>() {}.getType();
+                    List<Feed> all = new Gson().fromJson(content, listType);
+                    all = all.stream().peek(Feed::fixNullFields).collect(Collectors.toList());
+
+                    // Don't filter subcategories by unread — the API returns subcategory
+                    // headers with unread=0 even when they contain unread items, so filtering
+                    // here would incorrectly mark them as leaves and hide the expand chevron.
+                    subcats = all.stream()
+                            .filter(f -> f.is_cat)
+                            .collect(Collectors.toList());
+
+                    Feed parentFeed = new Feed(catId, "", true);
+                    sortFeeds(subcats, parentFeed, new CatOrderComparator());
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "loadChildCategories error: " + e.getMessage());
+            }
+
+            final List<Feed> finalSubcats = subcats;
+            new Handler(Looper.getMainLooper()).post(() -> callback.accept(finalSubcats));
         });
     }
 

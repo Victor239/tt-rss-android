@@ -53,6 +53,7 @@
     <string name="no_caption_to_display">No caption to display</string>
     <string name="browse_cats_like_feeds">Browse categories like feeds</string>
     <string name="browse_cats_like_feeds_summary">Use category context menu to override this setting</string>
+    <string name="browse_cats_like_feeds_tree_locked">Can\'t be changed whilst tree view is enabled.</string>
     <string name="headlines_mark_as_read">Mark read</string>
     <string name="error_unknown">Error: Unknown error (see log)</string>
     <string name="error_http_unauthorized">Error: 401 unauthorized</string>
@@ -305,6 +306,7 @@
     <string name="enable_icon_tinting">Enable icon tinting</string>
     <string name="enable_icon_tinting_summary">Disable if you have trouble distinguishing icons because of their color</string>
     <string name="expand_special_cat">Expand Special category</string>
+    <string name="tree_cats_menu">Tree categories menu</string>
     <string name="article_enable_javascript">Enable JavaScript</string>
     <string name="article_enable_javascript_summary">Some iframe-based video players require JavaScript, enable with caution</string>
 </resources>

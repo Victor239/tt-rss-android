@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/feeds_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingBottom="8dp"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp"
+    android:paddingTop="8dp">
+
+    <!-- Width is set programmatically based on depth -->
+    <Space
+        android:id="@+id/depth_spacer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="0" />
+
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="21dp"
+        android:layout_height="21dp"
+        android:layout_gravity="center_vertical"
+        android:layout_weight="0"
+        android:scaleType="fitXY"
+        android:src="@drawable/baseline_folder_open_24"
+        android:visibility="gone"
+        app:tint="?colorOnPrimaryContainer" />
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_weight="1"
+        android:ellipsize="middle"
+        android:fontFamily="sans-serif-medium"
+        android:paddingEnd="8dp"
+        android:paddingStart="16dp"
+        android:singleLine="true"
+        android:textSize="14sp"
+        tools:text="Category title" />
+
+    <TextView
+        android:id="@+id/unread_counter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_weight="0"
+        android:fontFamily="sans-serif-medium"
+        android:singleLine="true"
+        android:textAlignment="viewEnd"
+        android:textColor="?colorTertiary"
+        android:textSize="14sp"
+        tools:text="42" />
+
+    <ImageButton
+        android:id="@+id/expand_toggle"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center_vertical"
+        android:layout_weight="0"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/baseline_chevron_right_24"
+        android:visibility="gone" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/expand_loading"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center_vertical"
+        android:layout_weight="0"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorSize="20dp"
+        app:trackThickness="2dp" />
+
+</LinearLayout>

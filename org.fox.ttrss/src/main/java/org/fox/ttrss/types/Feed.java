@@ -26,6 +26,10 @@ public class Feed implements Comparable<Feed>, Parcelable {
     public boolean is_cat;
     public int update_interval;
     transient public boolean always_open_headlines;
+    transient public int depth;
+    transient public boolean hasChildren;
+    transient public boolean isLoadingChildren;
+    transient public boolean isExpanded;
 
     public Feed(int id) {
         this.id = id;
@@ -52,6 +56,10 @@ public class Feed implements Comparable<Feed>, Parcelable {
         order_id = feed.order_id;
         is_cat = feed.is_cat;
         always_open_headlines = feed.always_open_headlines;
+        depth = feed.depth;
+        hasChildren = feed.hasChildren;
+        isLoadingChildren = feed.isLoadingChildren;
+        isExpanded = feed.isExpanded;
         last_error = feed.last_error;
         update_interval = feed.update_interval;
     }
